@@ -199,13 +199,13 @@ body{margin:0}
     </div>
     <aside class="now" aria-label="Latest build">
       <div class="now-top">
-        <p class="eyebrow">Latest build | Oct 2026</p>
-        <h3>AML Case Investigation Agent</h3>
-        <p>Transaction monitoring with rules, XGBoost and a graph neural network, plus an agent that writes cited case summaries and checks them before an analyst sees them.</p>
-        <div class="pipeline"><span class="chip">GraphSAGE</span><span class="chip">XGBoost</span><span class="chip">LangGraph</span><span class="chip">RAGAS</span><span class="chip">React</span></div>
+        <p class="eyebrow">Latest build | Dec 2026</p>
+        <h3>VoiceBank सहायक</h3>
+        <p>A voice banking assistant for English, Hindi and Marathi. Customers speak to their account; an agent calls banking tools through MCP, and the server, not the model, decides whose data it can see.</p>
+        <div class="pipeline"><span class="chip">Gemini Live</span><span class="chip">Google ADK</span><span class="chip">MCP</span><span class="chip">FastAPI</span><span class="chip">Next.js</span><span class="chip">Azure</span></div>
       </div>
-      <div class="stat"><b>1.87M</b><span>transactions across 175,888 accounts in the graph the GNN trains on</span></div>
-      <div class="stat"><b>94.7%</b><span>of 377 agent summaries passed both the citation check and the faithfulness check</span></div>
+      <div class="stat"><b>~2 s</b><span>from end of speech to spoken answer in a recorded-audio test, down from 3 to 5 s</span></div>
+      <div class="stat"><b>39</b><span>test cases in English, Hindi and Marathi for tool choice, reply language and safety</span></div>
       <p class="next"><b>Starting next:</b> an AI loan processing assistant. Currently in the research phase: document extraction, credit policy retrieval and explainable credit scoring.</p>
     </aside>
   </div>
@@ -217,6 +217,30 @@ body{margin:0}
       <p>Finance, compliance and healthcare, with an evaluation behind each one.</p>
     </div>
     <div class="work">
+      <article class="card">
+        <div>
+          <p class="eyebrow">Voice agent | Nov – Dec 2026</p>
+          <h3>VoiceBank सहायक</h3>
+          <p class="tag">Multilingual voice banking assistant. Demo only, all data is synthetic.</p>
+          <div class="stack"><span>Gemini Live</span><span>Google ADK</span><span>MCP</span><span>FastAPI</span><span>Next.js</span><span>PostgreSQL</span><span>Docker</span><span>Azure Container Apps</span></div>
+          <a class="ext" href="https://github.com/VivekMane57/voicebank-ai" target="_blank" rel="noopener">View repository →</a>
+          <a class="ext demo" href="https://youtu.be/sgDcaaIH7tQ" target="_blank" rel="noopener">▶ Watch demo</a>
+          <a class="ext demo" href="https://voicebank-ui.livelyhill-10964d4e.centralindia.azurecontainerapps.io/" target="_blank" rel="noopener">Live demo →</a>
+        </div>
+        <div>
+          <p class="lab">The problem</p>
+          <p class="prob">Banking apps make customers dig through menus for a balance, an EMI date or a complaint form. Many would rather just ask in their own language, but a voice assistant on a bank's data must never show one customer another's account.</p>
+          <p class="lab">How I solved it</p>
+          <ul>
+            <li>Gemini Live handles speech in English, Hindi and Marathi. A Google ADK agent calls 11 banking tools (balance, transactions, loans, FD/RD, complaints) from an MCP server on Neon PostgreSQL, behind a FastAPI gateway and a Next.js dashboard that updates as you talk.</li>
+            <li>Put security in code, not the prompt. The server replaces any user ID the model sends with the logged-in customer's ID, accounts are verified by their last 4 digits, and every tool call is logged with its latency.</li>
+            <li>Found that a demo tool left visible to the agent let it add money by voice. Removed it from the agent's toolset, so it now refuses deposits and transfers.</li>
+            <li>Cut voice response time from 3 to 5 s to about 2 s in a recorded-audio test, after finding that a sleeping serverless database added 1.4 s to the first call.</li>
+            <li>Deployed three Docker services on Azure Container Apps. Wrote a 39-case test suite for tool choice, reply language and safety. Results are not published yet.</li>
+            <li>Stated the limits openly: the MCP server is public, the demo login has no password, and last-4-digit checks are not strong authentication.</li>
+          </ul>
+        </div>
+      </article>
       <article class="card">
         <div>
           <p class="eyebrow">Graph ML + agents</p>
@@ -432,7 +456,7 @@ body{margin:0}
       <h2>What I work with</h2>
     </div>
     <div class="skills">
-      <div class="skill"><h3>GenAI and RAG</h3><div class="stack"><span>RAG</span><span>Multimodal RAG</span><span>LangChain</span><span>LangGraph</span><span>Prompt Engineering</span><span>Embeddings</span><span>MCP</span><span>LLM Fine-Tuning</span><span>Agentic AI</span><span>Document Intelligence</span></div></div>
+      <div class="skill"><h3>GenAI and RAG</h3><div class="stack"><span>RAG</span><span>Multimodal RAG</span><span>LangChain</span><span>LangGraph</span><span>Prompt Engineering</span><span>Embeddings</span><span>MCP</span><span>Google ADK</span><span>Voice Agents</span><span>LLM Fine-Tuning</span><span>Agentic AI</span><span>Document Intelligence</span></div></div>
       <div class="skill"><h3>Retrieval and vector search</h3><div class="stack"><span>FAISS</span><span>BM25</span><span>Qdrant</span><span>ColPali</span><span>Hybrid Retrieval</span><span>Cross-Encoder Reranking</span><span>MaxSim</span></div></div>
       <div class="skill"><h3>Machine learning</h3><div class="stack"><span>PyTorch</span><span>TensorFlow</span><span>Hugging Face</span><span>PEFT</span><span>LoRA / QLoRA</span><span>TRL</span><span>XGBoost</span><span>SHAP</span><span>Scikit-learn</span><span>Pandas</span></div></div>
       <div class="skill"><h3>Evaluation</h3><div class="stack"><span>RAGAS</span><span>LangSmith</span><span>LLM-as-Judge</span><span>Faithfulness</span><span>Groundedness</span><span>Precision@K</span></div></div>
@@ -461,7 +485,7 @@ AI/ML Engineer building Retrieval-Augmented Generation (RAG), multimodal, and Ge
 
 TECHNICAL SKILLS
 Languages: Python, JavaScript, Java, C++, SQL
-GenAI / RAG: RAG, Multimodal RAG, LangChain, LangGraph, Prompt Engineering, Embeddings, MCP, LLM Fine-Tuning
+GenAI / RAG: RAG, Multimodal RAG, LangChain, LangGraph, Prompt Engineering, Embeddings, MCP, Google ADK, Gemini API, Voice Agents, LLM Fine-Tuning
 Retrieval &amp; Vector Search: FAISS, BM25, Qdrant, ColPali, Vector Databases, Hybrid Retrieval, Cross-Encoder Reranking, Late-Interaction (MaxSim) Search
 Machine Learning: Deep Learning, NLP, Computer Vision, Hugging Face Transformers, PEFT, LoRA, QLoRA, TRL, SFTTrainer, PyTorch, TensorFlow, Scikit-learn, XGBoost, SHAP, Pandas, Exploratory Data Analysis, Statistical Modeling, PCA, Clustering (K-Means/DBSCAN)
 Evaluation &amp; Observability: RAGAS, LangSmith, LLM-as-Judge, Faithfulness Scoring, Groundedness, Precision@K Evaluation
@@ -469,6 +493,12 @@ Backend &amp; APIs: FastAPI, Django REST Framework, Node.js, REST APIs, JWT Auth
 Data &amp; Cloud: PostgreSQL, MongoDB, MySQL, Docker, CI/CD, AWS, Azure, OCI, Git, GitHub
 
 PROJECTS
+VoiceBank Sahayak - Multilingual Voice Banking Assistant (Nov - Dec 2026)
+Gemini Live, Google ADK, MCP, FastAPI, Next.js, PostgreSQL, Docker, Azure
+- Built a voice banking assistant for English, Hindi and Marathi. Gemini Live handles speech, and a Google ADK agent calls 11 banking tools (balance, transactions, loans, FD/RD, complaints) from an MCP server on PostgreSQL, with a FastAPI gateway and a Next.js dashboard.
+- Added safety checks in code: the server replaces any user ID sent by the model with the logged-in customer's ID, accounts are verified by last 4 digits, and every tool call is logged. Removed a money-moving demo tool from the agent so it refuses deposits and transfers.
+- Deployed three Docker services on Azure Container Apps and cut voice response time from 3-5 s to about 2 s (recorded-audio test). Wrote a 39-case test suite for tool choice, reply language and safety.
+
 AML Transaction Monitoring &amp; Case Investigation Agent (Sep - Oct 2026)
 PyTorch Geometric, XGBoost, LangGraph, RAGAS, React, TypeScript
 - Built an end-to-end AML prototype on the SAML-D dataset (1.87M transactions, 175,888 accounts): chronological split, leakage-safe features, a rule engine (structuring 10.1x lift), XGBoost (test PR-AUC 0.887) and a GraphSAGE edge classifier with temporal neighbour sampling.
